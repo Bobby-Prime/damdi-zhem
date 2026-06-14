@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Дәмді жем — корма и кормовые добавки для КРС. Собственное производство, доставка за 48 часов."/>
+<title>Дәмді жем — Корма для КРС</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #F7F5F0;
+  --white: #FFFFFF;
+  --dark: #0D0D0D;
+  --gray: #6B7280;
+  --gray-light: #E8E4DD;
+  --green: #2D6A4F;
+  --green-mid: #40916C;
+  --green-light: #B7E4C7;
+  --green-pale: #F0F7F3;
+  --orange: #D47C3A;
+  --orange-light: #E8943F;
+  --radius: 16px;
+  --shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+
+/* ── Типографика ── */
+h1, h2 { font-family: 'Playfair Display', serif; }
+h1 { font-size: clamp(40px, 5.5vw, 80px); font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+h2 { font-size: clamp(28px, 3.5vw, 52px); font-weight: 700; line-height: 1.15; letter-spacing: -.5px; }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.35; }
+
+/* ── Кнопки ── */
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 15px; cursor: pointer; border: none; transition: all .2s; }
+.btn-dark { background: var(--dark); color: #fff; padding: 14px 28px; border-radius: 100px; }
+.btn-dark:hover { background: #2a2a2a; transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--dark); padding: 13px 28px; border-radius: 100px; border: 1.5px solid var(--dark); }
+.btn-outline-white { background: transparent; color: #fff; padding: 13px 28px; border-radius: 100px; border: 1.5px solid rgba(255,255,255,.7); font-weight: 500; font-size: 15px; text-decoration: none; transition: background .2s, border-color .2s; }
+.btn-outline-white:hover { background: rgba(255,255,255,.15); border-color: #fff; }
+.btn-outline:hover { background: var(--dark); color: #fff; }
+.btn-green { background: var(--green); color: #fff; padding: 12px 22px; border-radius: 100px; font-size: 14px; }
+.btn-green:hover { background: var(--green-mid); }
+.btn-arrow { background: var(--dark); color: #fff; width: 48px; height: 48px; border-radius: 50%; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.btn-arrow:hover { background: var(--green); }
+
+/* ── Хедер ── */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0 40px; height: 72px; display: flex; align-items: center; justify-content: space-between; background: rgba(247,245,240,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,.06); }
+.logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--dark); }
+.logo span { color: var(--green); }
+nav { display: flex; gap: 32px; }
+nav a { font-size: 14px; font-weight: 500; color: var(--gray); transition: color .2s; }
+nav a:hover { color: var(--dark); }
+.header-actions { display: flex; gap: 12px; align-items: center; }
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.burger span { display: block; width: 22px; height: 1.5px; background: var(--dark); border-radius: 2px; }
+
+/* ── Hero ── */
+#hero { padding-top: 72px; }
+.hero-visual { position: relative; width: 100%; height: 600px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-visual img.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.hero-visual-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,.2) 50%, rgba(0,0,0,.55) 100%); }
+.hero-text-block { position: relative; z-index: 2; text-align: center; padding: 0 24px; max-width: 800px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.15); backdrop-filter: blur(8px); color: #fff; font-size: 13px; font-weight: 500; padding: 6px 16px; border-radius: 100px; margin-bottom: 28px; letter-spacing: .02em; border: 1px solid rgba(255,255,255,.3); }
+.hero-tag::before { content: ''; width: 7px; height: 7px; background: #7ed49a; border-radius: 50%; display: block; }
+.hero-text-block h1 { margin-bottom: 20px; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.3); }
+.hero-text-block p { font-size: 17px; color: rgba(255,255,255,.88); line-height: 1.7; max-width: 520px; margin: 0 auto 36px; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ── Статистика ── */
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--gray-light); }
+.stat-item { padding: 36px 40px; border-right: 1px solid var(--gray-light); }
+.stat-item:last-child { border-right: none; }
+.stat-item .num { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--dark); line-height: 1; }
+.stat-item .lbl { font-size: 13px; color: var(--gray); margin-top: 6px; }
+
+/* ── Секции ── */
+section { padding: 100px 40px; }
+.section-label { font-size: 12px; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+.section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 60px; }
+.section-header h2 { max-width: 520px; }
+.section-header p { font-size: 15px; color: var(--gray); max-width: 320px; line-height: 1.7; flex-shrink: 0; }
+
+/* ── Почему мы ── */
+#why { background: var(--white); }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--gray-light); border: 1px solid var(--gray-light); border-radius: var(--radius); overflow: hidden; }
+.why-card { background: var(--white); padding: 40px 36px; transition: background .2s; }
+.why-card:hover { background: var(--green-pale); }
+.why-num { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: var(--green-light); line-height: 1; margin-bottom: 20px; }
+.why-card h3 { margin-bottom: 10px; }
+.why-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+/* ── Каталог ── */
+#catalog { background: var(--bg); }
+.catalog-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--gray-light); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+.catalog-item { display: grid; grid-template-columns: 80px 1fr auto; gap: 0; align-items: center; border-bottom: 1px solid var(--gray-light); transition: background .15s; }
+.catalog-item:last-child { border-bottom: none; }
+.catalog-item:hover { background: var(--green-pale); }
+.catalog-num { padding: 28px 24px; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gray-light); border-right: 1px solid var(--gray-light); text-align: center; }
+.catalog-body { padding: 28px 32px; }
+.catalog-tag { font-size: 11px; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.catalog-body h3 { font-size: 17px; margin-bottom: 4px; }
+.catalog-body p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+.catalog-action { padding: 28px 32px; }
+.catalog-filter-tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.tab-btn { padding: 8px 20px; border-radius: 100px; border: 1.5px solid var(--gray-light); background: transparent; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .2s; font-family: 'Inter', sans-serif; color: var(--gray); }
+.tab-btn.active { border-color: var(--dark); background: var(--dark); color: #fff; }
+
+/* ── Партнёры ── */
+#partners { background: var(--white); padding: 60px 40px; }
+.partners-inner { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+.partners-label { font-size: 13px; color: var(--gray); flex-shrink: 0; max-width: 160px; line-height: 1.5; }
+.partners-logos { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; flex: 1; }
+.partner-logo { font-size: 14px; font-weight: 600; color: var(--gray); opacity: .5; transition: opacity .2s; white-space: nowrap; }
+.partner-logo:hover { opacity: 1; }
+
+/* ── Калькулятор ── */
+#calculator { background: #F2EDE4; color: var(--dark); }
+#calculator .section-label { color: var(--green); }
+#calculator h2 { color: var(--dark); }
+#calculator .section-header p { color: var(--gray); }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.calc-panel { background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--radius); padding: 36px; }
+.calc-panel label { display: block; font-size: 12px; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; margin-top: 24px; }
+.calc-panel label:first-of-type { margin-top: 0; }
+.calc-panel select, .calc-panel input { width: 100%; padding: 14px 16px; border-radius: 10px; border: 1.5px solid var(--gray-light); background: var(--bg); color: var(--dark); font-size: 15px; font-family: 'Inter', sans-serif; outline: none; transition: border-color .2s; }
+.calc-panel select:focus, .calc-panel input:focus { border-color: var(--green); }
+.calc-panel select option { color: var(--dark); background: #fff; }
+.calc-panel input::placeholder { color: #C4BDB3; }
+.calc-result-panel { background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--radius); padding: 36px; }
+.calc-result-panel h3 { font-size: 20px; font-weight: 600; margin-bottom: 24px; color: var(--dark); }
+.result-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--gray-light); font-size: 14px; color: var(--gray); }
+.result-row:last-of-type { border-bottom: none; }
+.result-val { font-weight: 600; color: var(--green); font-size: 16px; }
+.result-empty { color: #C4BDB3; font-size: 14px; line-height: 1.8; }
+
+/* ── Кейсы ── */
+#reviews { background: var(--bg); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.review-card { background: var(--white); border-radius: var(--radius); padding: 36px; display: flex; flex-direction: column; gap: 20px; border: 1px solid var(--gray-light); }
+.review-quote { font-size: 15px; line-height: 1.75; color: var(--dark); font-style: italic; flex: 1; }
+.review-metric { background: var(--green-pale); border-radius: 10px; padding: 12px 16px; font-size: 13px; font-weight: 600; color: var(--green); }
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.review-name { font-weight: 600; font-size: 14px; }
+.review-role { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+/* ── Шаги ── */
+#how { background: var(--white); }
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--gray-light); border-radius: var(--radius); overflow: hidden; }
+.step-card { padding: 40px 32px; border-right: 1px solid var(--gray-light); position: relative; }
+.step-card:last-child { border-right: none; }
+.step-card::after { content: '→'; position: absolute; top: 40px; right: -12px; background: var(--white); color: var(--gray-light); font-size: 18px; z-index: 1; }
+.step-card:last-child::after { display: none; }
+.step-idx { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: var(--green-light); line-height: 1; margin-bottom: 24px; }
+.step-card h3 { margin-bottom: 10px; }
+.step-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+/* ── Контакт ── */
+#contact { background: var(--bg); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+.contact-left h2 { margin-bottom: 20px; }
+.contact-left p { font-size: 16px; color: var(--gray); line-height: 1.7; margin-bottom: 40px; }
+.contact-details { display: flex; flex-direction: column; gap: 20px; }
+.contact-row { display: flex; gap: 16px; align-items: flex-start; }
+.contact-icon { width: 44px; height: 44px; background: var(--white); border: 1px solid var(--gray-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.contact-row strong { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.contact-row span { font-size: 13px; color: var(--gray); }
+.contact-form { background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--radius); padding: 44px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); margin-bottom: 8px; }
+.form-group input, .form-group textarea { width: 100%; padding: 14px 16px; border: 1.5px solid var(--gray-light); border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; color: var(--dark); background: var(--bg); outline: none; transition: border-color .2s; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--green); }
+.form-group input::placeholder, .form-group textarea::placeholder { color: #C4BDB3; }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 16px; }
+.form-note { font-size: 12px; color: var(--gray); line-height: 1.5; max-width: 220px; }
+.form-success-box { display: none; text-align: center; padding: 40px 20px; }
+.form-success-box .icon { font-size: 52px; margin-bottom: 16px; }
+.form-success-box h3 { font-size: 22px; margin-bottom: 8px; }
+.form-success-box p { font-size: 15px; color: var(--gray); }
+
+/* ── Футер ── */
+footer { background: #F2EDE4; position: relative; overflow: hidden; }
+.footer-top { padding: 60px 40px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; position: relative; z-index: 2; flex-wrap: wrap; }
+.footer-brand .logo { font-size: 28px; display: block; margin-bottom: 10px; }
+.footer-brand p { font-size: 13px; color: var(--gray); max-width: 260px; line-height: 1.6; }
+.footer-cols { display: flex; gap: 60px; }
+.footer-col h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 14px; color: var(--dark); transition: color .2s; }
+.footer-col ul li a:hover { color: var(--green); }
+.footer-bottom { padding: 32px 40px 0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gray); position: relative; z-index: 2; border-top: 1px solid rgba(0,0,0,.07); margin: 20% 40px 0; flex-wrap: wrap; gap: 8px; }
+.footer-soy { display: block; width: 100%; margin-top: 24px; position: relative; z-index: 1; }
+
+/* ── Toast ── */
+.toast { position: fixed; bottom: 28px; right: 28px; background: var(--dark); color: #fff; padding: 14px 22px; border-radius: 100px; font-size: 14px; font-weight: 500; z-index: 9999; transform: translateY(60px); opacity: 0; transition: .3s; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.error { background: #DC2626; }
+.toast.success { background: var(--green); }
+
+/* ── Scroll top ── */
+.scroll-top { position: fixed; bottom: 28px; left: 28px; width: 48px; height: 48px; background: var(--white); border: 1.5px solid var(--gray-light); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; opacity: 0; transform: translateY(10px); transition: .3s; z-index: 50; box-shadow: var(--shadow); }
+.scroll-top.visible { opacity: 1; transform: translateY(0); }
+.scroll-top:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+/* ── Reveal ── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── Адаптив ── */
+@media (max-width: 1024px) {
+  .hero-main { grid-template-columns: 1fr; }
+  .hero-right { min-height: 340px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stats-bar .stat-item:nth-child(2) { border-right: none; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  header { padding: 0 20px; }
+  section { padding: 70px 20px; }
+  #partners { padding: 48px 20px; }
+  .hero-left { padding: 60px 20px 40px; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .catalog-item { grid-template-columns: 60px 1fr; }
+  .catalog-action { display: none; }
+  nav { display: none; }
+  .burger { display: flex; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { flex-direction: column; }
+  .footer-cols { flex-direction: column; gap: 32px; }
+  .footer-bottom { padding: 24px 20px 0; margin: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Хедер ── -->
+<header>
+  <div class="logo">Дәмді<span>жем</span></div>
+  <nav>
+    <a href="#why">Преимущества</a>
+    <a href="#catalog">Продукция</a>
+    <a href="#calculator">Калькулятор</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <div class="header-actions">
+    <a href="#contact" class="btn btn-outline" style="padding:10px 22px;font-size:14px;">Получить прайс</a>
+    <a href="#contact" class="btn btn-dark" style="padding:10px 22px;font-size:14px;">Оставить заявку →</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- ── Hero ── -->
+<section id="hero" style="padding:0;">
+  <div class="hero-visual">
+    <img class="hero-bg" src="hero-bg.webp" alt="Поле сои — Дәмді жем">
+    <div class="hero-visual-overlay"></div>
+    <div class="hero-text-block">
+      <h1>Питание,<br/>которое даёт результат</h1>
+      <p>Комбикорма, БВД и премиксы для молочного и мясного скотоводства. Собственное производство. Доставка по Казахстану и России.</p>
+      <div class="hero-btns">
+        <a href="#catalog" class="btn btn-dark">Смотреть каталог →</a>
+        <a href="#calculator" class="btn btn-outline-white">Рассчитать рацион</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="num">14+</div><div class="lbl">лет на рынке</div></div>
+    <div class="stat-item"><div class="num">2 300+</div><div class="lbl">хозяйств-партнёров</div></div>
+    <div class="stat-item"><div class="num">38</div><div class="lbl">регионов поставок</div></div>
+    <div class="stat-item"><div class="num">48 ч</div><div class="lbl">срок доставки</div></div>
+  </div>
+</section>
+
+<!-- ── Почему мы ── -->
+<section id="why">
+  <div class="section-label reveal">Наши преимущества</div>
+  <div class="section-header reveal">
+    <h2>Почему фермеры выбирают Дәмді жем</h2>
+    <p>14 лет работаем напрямую с хозяйствами — без посредников и лишних наценок.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-num">01</div><h3>Собственное производство</h3><p>Комбикормовый завод мощностью 150 т/сутки. Полный контроль состава и качества на каждом этапе.</p></div>
+    <div class="why-card reveal"><div class="why-num">02</div><h3>Сертификаты ГОСТ</h3><p>Вся продукция сертифицирована, проходит лабораторный контроль. Документы с каждой партией.</p></div>
+    <div class="why-card reveal"><div class="why-num">03</div><h3>Доставка за 48 часов</h3><p>Собственный автопарк. Доставляем от 1 тонны в любую точку Казахстана и России.</p></div>
+    <div class="why-card reveal"><div class="why-num">04</div><h3>Агроном в штате</h3><p>Бесплатная консультация зоотехника и составление индивидуального рациона под вашу породу.</p></div>
+    <div class="why-card reveal"><div class="why-num">05</div><h3>Постоплата для юрлиц</h3><p>Отсрочка до 30 дней без процентов. Работаем по договору, закрывающие документы вовремя.</p></div>
+    <div class="why-card reveal"><div class="why-num">06</div><h3>Фасовка под ваши нужды</h3><p>Биг-бэги 500–1000 кг, мешки 25/40 кг или насыпью. Маркировка и склад хранения.</p></div>
+  </div>
+</section>
+
+<!-- ── Партнёры ── -->
+
+<!-- ── Каталог ── -->
+<section id="catalog">
+  <div class="section-label reveal">Продукция</div>
+  <div class="section-header reveal">
+    <h2>Корма и добавки для КРС</h2>
+    <p>Полная линейка для молочного и мясного скотоводства.</p>
+  </div>
+  <div class="catalog-filter-tabs">
+    <button class="tab-btn active" data-filter="all">Все</button>
+    <button class="tab-btn" data-filter="dairy">Молочное стадо</button>
+    <button class="tab-btn" data-filter="beef">Мясное стадо</button>
+    <button class="tab-btn" data-filter="additive">Добавки</button>
+  </div>
+  <div class="catalog-list reveal">
+    <div class="catalog-item" data-cat="dairy">
+      <div class="catalog-num">01</div>
+      <div class="catalog-body"><div class="catalog-tag">Молочное стадо</div><h3>Комбикорм КК-60 (лактация)</h3><p>Для дойных коров. Надой до 35–40 кг/сутки при правильном рационе.</p></div>
+      <div class="catalog-action"><button class="btn btn-green" onclick="openLeadModal('КК-60 лактация')">Запросить цену →</button></div>
+    </div>
+    <div class="catalog-item" data-cat="dairy">
+      <div class="catalog-num">02</div>
+      <div class="catalog-body"><div class="catalog-tag">Молочное стадо</div><h3>Стартерный комбикорм КК-20 (телята)</h3><p>Для телят с 7-го дня жизни. Ускоряет развитие рубца на 15–20%.</p></div>
+      <div class="catalog-action"><button class="btn btn-green" onclick="openLeadModal('КК-20 стартер')">Запросить цену →</button></div>
+    </div>
+    <div class="catalog-item" data-cat="beef">
+      <div class="catalog-num">03</div>
+      <div class="catalog-body"><div class="catalog-tag">Мясное стадо</div><h3>Комбикорм КК-55М (откорм бычков)</h3><p>Привес 1,2–1,5 кг/сутки при конверсии корма 5,5–6,0.</p></div>
+      <div class="catalog-action"><button class="btn btn-green" onclick="openLeadModal('КК-55М откорм')">Запросить цену →</button></div>
+    </div>
+    <div class="catalog-item" data-cat="additive">
+      <div class="catalog-num">04</div>
+      <div class="catalog-body"><div class="catalog-tag">Добавки и премиксы</div><h3>Премикс П60-1</h3><p>Витаминно-минеральный комплекс. 60+ нутриентов. Норма ввода 1%.</p></div>
+      <div class="catalog-action"><button class="btn btn-green" onclick="openLeadModal('Премикс П60-1')">Запросить цену →</button></div>
+    </div>
+    <div class="catalog-item" data-cat="additive">
+      <div class="catalog-num">05</div>
+      <div class="catalog-body"><div class="catalog-tag">Добавки и премиксы</div><h3>БВД «Протеин-40»</h3><p>Сырой протеин 40%. Балансирует дефицит белка в рационах на силосе.</p></div>
+      <div class="catalog-action"><button class="btn btn-green" onclick="openLeadModal('БВД Протеин-40')">Запросить цену →</button></div>
+    </div>
+    <div class="catalog-item" data-cat="beef">
+      <div class="catalog-num">06</div>
+      <div class="catalog-body"><div class="catalog-tag">Мясное стадо</div><h3>Зерносмесь ЗС-Мясо</h3><p>Ячмень, пшеница, кукуруза + жмых подсолнечника. Экономичный откорм.</p></div>
+      <div class="catalog-action"><button class="btn btn-green" onclick="openLeadModal('Зерносмесь ЗС-Мясо')">Запросить цену →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Калькулятор ── -->
+<section id="calculator">
+  <div class="section-label reveal">Калькулятор рациона</div>
+  <div class="section-header reveal">
+    <h2>Калькулятор рациона</h2>
+    <p>Введите параметры — получите норму кормления мгновенно.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-panel reveal">
+      <label>Тип скота</label>
+      <select id="c-type" onchange="calcRation()">
+        <option value="dairy">Молочное стадо (дойные коровы)</option>
+        <option value="beef">Мясное стадо (откорм бычков)</option>
+        <option value="calf">Телята (до 3 месяцев)</option>
+      </select>
+      <label>Живая масса (кг)</label>
+      <input type="number" id="c-weight" placeholder="500" oninput="calcRation()"/>
+      <label id="c-prod-label">Суточный надой (кг)</label>
+      <input type="number" id="c-prod" placeholder="25" oninput="calcRation()"/>
+      <label>Поголовье</label>
+      <input type="number" id="c-herd" placeholder="100" oninput="calcRation()"/>
+      <br/><br/>
+      <button class="btn btn-dark" style="width:100%;justify-content:center;border-radius:10px;" onclick="sendCalcToContact()">Получить точный расчёт →</button>
+    </div>
+    <div class="calc-result-panel reveal" id="calc-result">
+      <h3>Результат расчёта</h3>
+      <p class="result-empty">Заполните поля слева — результат появится здесь автоматически.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Отзывы ── -->
+<section id="reviews">
+  <div class="section-label reveal">Отзывы клиентов</div>
+  <div class="section-header reveal">
+    <h2>Реальные результаты хозяйств</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <p class="review-quote">«Перешли на КК-60 весной прошлого года. Надои выросли за 2 месяца — стадо отзывается лучше, чем на предыдущем поставщике. Агроном помог пересчитать рацион под наш силос.»</p>
+      <div class="review-metric">📈 Надой +18% за 8 недель</div>
+      <div class="review-author"><div class="review-avatar">👨‍🌾</div><div><div class="review-name">Сергей Виноградов</div><div class="review-role">КФХ «Нива», Воронежская обл., 340 голов</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <p class="review-quote">«Закупаем корма уже 4 года. Поставки стабильные, документы приходят день в день. Могу позвонить зоотехнику и получить ответ по составу сразу, а не ждать неделю.»</p>
+      <div class="review-metric">💰 Экономия 12% vs. предыдущий поставщик</div>
+      <div class="review-author"><div class="review-avatar">👩‍🌾</div><div><div class="review-name">Наталья Борисова</div><div class="review-role">ООО «Агро-Ресурс», Тамбов, 750 голов</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <p class="review-quote">«Откармливаем бычков герефорд. Привес на КК-55М вышел 1,35 кг/сутки — лучший результат за 6 лет. Конверсия корма тоже улучшилась. Рекомендую.»</p>
+      <div class="review-metric">🐂 Привес 1,35 кг/сутки</div>
+      <div class="review-author"><div class="review-avatar">🧑‍🌾</div><div><div class="review-name">Алексей Трофимов</div><div class="review-role">КФХ «Степное», Саратовская обл., 180 голов</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Шаги ── -->
+<section id="how">
+  <div class="section-label reveal">Как мы работаем</div>
+  <div class="section-header reveal">
+    <h2>От заявки до поставки</h2>
+    <p>Простой процесс без бюрократии.</p>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-card"><div class="step-idx">01</div><h3>Заявка</h3><p>Оставляете контакты на сайте или звоните. Отвечаем за 15 минут в рабочее время.</p></div>
+    <div class="step-card"><div class="step-idx">02</div><h3>Расчёт рациона</h3><p>Агроном анализирует ваше стадо и кормовую базу, составляет оптимальный рацион.</p></div>
+    <div class="step-card"><div class="step-idx">03</div><h3>Договор</h3><p>Подписываем договор, согласуем объём и форму оплаты (предоплата или постоплата 30 дней).</p></div>
+    <div class="step-card"><div class="step-idx">04</div><h3>Доставка</h3><p>Отгрузка в течение 24 ч. Доставка до ваших ворот за 48 ч по России и Казахстану.</p></div>
+  </div>
+</section>
+
+<!-- ── Контакт ── -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <div class="section-label">Связаться с нами</div>
+      <h2>Оставьте заявку — ответим за 15 минут</h2>
+      <p>Рассчитаем рацион бесплатно и пришлём актуальный прайс-лист.</p>
+      <div class="contact-details">
+        <div class="contact-row"><div class="contact-icon">📞</div><div><strong>8 800 555-35-35</strong><span>Бесплатно по Казахстану, пн–пт 8:00–18:00</span></div></div>
+        <div class="contact-row"><div class="contact-icon">📧</div><div><strong>info@damdi-zhem.kz</strong><span>Ответим в течение 2 часов</span></div></div>
+        <div class="contact-row"><div class="contact-icon">📍</div><div><strong>Алматы, ул. Промышленная, 14</strong><span>Головной офис и производство</span></div></div>
+        <div class="contact-row"><div class="contact-icon">✈️</div><div><strong>Telegram / WhatsApp</strong><span>+7 707 123-45-67 — быстрые ответы</span></div></div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div id="form-container">
+        <form onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Ваше имя *</label><input type="text" id="f-name" placeholder="Иван Петров" required/></div>
+            <div class="form-group"><label>Телефон *</label><input type="tel" id="f-phone" placeholder="+7 999 000-00-00" required/></div>
+          </div>
+          <div class="form-group"><label>Поголовье</label><input type="text" id="f-herd" placeholder="100 голов молочного стада"/></div>
+          <div class="form-group"><label>Сообщение</label><textarea id="f-message" placeholder="Что вас интересует? Какой корм, объём, регион?"></textarea></div>
+          <div class="form-footer">
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+            <button type="submit" class="btn btn-dark" id="form-btn" style="border-radius:100px;padding:16px 32px;font-size:15px;white-space:nowrap;">Отправить →</button>
+          </div>
+        </form>
+      </div>
+      <div class="form-success-box" id="form-success">
+        <div class="icon">✅</div>
+        <h3>Заявка отправлена!</h3>
+        <p>Свяжемся с вами в течение 15 минут в рабочее время.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Футер ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">Дәмді<span>жем</span></span>
+      <p>Корма и кормовые добавки для КРС собственного производства. Работаем с 2011 года.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Продукция</h4>
+        <ul>
+          <li><a href="#catalog">Комбикорма для КРС</a></li>
+          <li><a href="#catalog">Стартерные корма</a></li>
+          <li><a href="#catalog">БВД</a></li>
+          <li><a href="#catalog">Премиксы</a></li>
+          <li><a href="#catalog">Зерносмеси</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#why">О нас</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#how">Как работаем</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2011–2026 ТОО «Дәмді жем»</span>
+    <span>Политика конфиденциальности</span>
+  </div>
+
+  <!-- Поле сои в футере -->
+  <svg class="footer-soy" viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+    <rect width="1440" height="220" fill="#F2EDE4"/>
+    <!-- Земля -->
+    <rect x="0" y="170" width="1440" height="50" fill="#C8B99A" opacity=".3"/>
+    <!-- Дальний ряд -->
+    <g opacity=".25">
+      <ellipse cx="36" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="72" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="108" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="144" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="180" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="216" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="252" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="288" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="324" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="360" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="396" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="432" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="468" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="504" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="540" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="576" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="612" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="648" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="684" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="720" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="756" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="792" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="828" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="864" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="900" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="936" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="972" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="1008" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="1044" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="1080" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="1116" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="1152" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="1188" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="1224" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="1260" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="1296" cy="155" rx="14" ry="19" fill="#2D6A4F"/><ellipse cx="1332" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="1368" cy="155" rx="15" ry="20" fill="#2D6A4F"/><ellipse cx="1404" cy="158" rx="16" ry="22" fill="#3A7D55"/><ellipse cx="1440" cy="155" rx="14" ry="19" fill="#2D6A4F"/>
+    </g>
+    <!-- Средний ряд -->
+    <g opacity=".5">
+      <g transform="translate(18,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/><circle cx="-5" cy="-22" r="4" fill="#1a3d28" opacity=".5"/><circle cx="5" cy="-24" r="4" fill="#1a3d28" opacity=".5"/></g>
+      <g transform="translate(54,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/></g>
+      <g transform="translate(90,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(126,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/><circle cx="-5" cy="-22" r="4" fill="#1a3d28" opacity=".5"/></g>
+      <g transform="translate(162,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(198,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/></g>
+      <g transform="translate(234,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(270,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/></g>
+      <g transform="translate(306,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(342,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/><circle cx="5" cy="-22" r="4" fill="#1a3d28" opacity=".5"/></g>
+      <g transform="translate(378,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(414,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/></g>
+      <g transform="translate(450,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(486,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/></g>
+      <g transform="translate(522,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(558,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/><circle cx="-5" cy="-22" r="4" fill="#1a3d28" opacity=".5"/></g>
+      <g transform="translate(594,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(630,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/></g>
+      <g transform="translate(666,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(702,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/></g>
+      <g transform="translate(738,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(774,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/><circle cx="5" cy="-22" r="4" fill="#1a3d28" opacity=".5"/></g>
+      <g transform="translate(810,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(846,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/></g>
+      <g transform="translate(882,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(918,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/></g>
+      <g transform="translate(954,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(990,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/><circle cx="-5" cy="-22" r="4" fill="#1a3d28" opacity=".5"/></g>
+      <g transform="translate(1026,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(1062,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/></g>
+      <g transform="translate(1098,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(1134,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/></g>
+      <g transform="translate(1170,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(1206,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/><circle cx="5" cy="-22" r="4" fill="#1a3d28" opacity=".5"/></g>
+      <g transform="translate(1242,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(1278,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="14" fill="#245e43"/></g>
+      <g transform="translate(1314,165)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(1350,162)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="18" ry="25" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="15" fill="#2D6A4F"/><ellipse cx="11" cy="-34" rx="11" ry="15" fill="#245e43"/></g>
+      <g transform="translate(1386,166)"><rect x="-2.5" y="-38" width="5" height="50" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-44" rx="16" ry="22" fill="#2D6A4F"/><ellipse cx="-10" cy="-33" rx="10" ry="13" fill="#245e43"/><ellipse cx="10" cy="-33" rx="10" ry="13" fill="#2D6A4F"/></g>
+      <g transform="translate(1422,163)"><rect x="-2.5" y="-40" width="5" height="52" fill="#1a3d28" rx="2.5"/><ellipse cx="0" cy="-46" rx="17" ry="24" fill="#245e43"/><ellipse cx="-11" cy="-34" rx="11" ry="14" fill="#2D6A4F"/></g>
+    </g>
+  </svg>
+</footer>
+
+<div class="toast" id="toast"></div>
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const TG_TOKEN   = "8803893127:AAHO72x3KUoZXigUEBItqUZ1MH4P9RF0Lgs";
+const TG_CHAT_ID = "415830345";
+const TG_API     = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
+
+function showToast(msg, type = "success") {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.className = "toast", 3500);
+}
+
+async function submitForm(e) {
+  e.preventDefault();
+  const btn   = document.getElementById("form-btn");
+  const name  = document.getElementById("f-name").value.trim();
+  const phone = document.getElementById("f-phone").value.trim();
+  const herd  = document.getElementById("f-herd").value.trim();
+  const msg   = document.getElementById("f-message").value.trim();
+  if (!name || !phone) { showToast("Заполните имя и телефон", "error"); return; }
+  btn.disabled = true;
+  btn.textContent = "⏳ Отправляем...";
+  const now  = new Date().toLocaleString("ru-RU", { timeZone: "Asia/Almaty" });
+  const text = `🔔 <b>Новая заявка — Дәмді жем!</b>\n\n`
+    + `👤 Имя: ${name}\n`
+    + `📞 Телефон: ${phone}\n`
+    + (herd ? `🐄 Поголовье: ${herd}\n` : "")
+    + (msg  ? `💬 Сообщение: ${msg}\n`  : "")
+    + `\n🕐 ${now}`;
+  try {
+    const res = await fetch(TG_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: "HTML" }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      document.getElementById("form-container").style.display = "none";
+      document.getElementById("form-success").style.display = "block";
+      showToast("✅ Заявка отправлена!");
+    } else { throw new Error(data.description); }
+  } catch(err) {
+    console.error("TG error:", err);
+    showToast("Ошибка отправки. Позвоните нам напрямую.", "error");
+    btn.disabled = false;
+    btn.textContent = "Отправить →";
+  }
+}
+
+function openLeadModal(product) {
+  document.getElementById("f-message").value = `Интересует: ${product}`;
+  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => document.getElementById("f-name").focus(), 600);
+}
+
+function sendCalcToContact() {
+  const result = document.getElementById("calc-result").innerText;
+  document.getElementById("f-message").value = "Расчёт рациона:\n" + result;
+  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+}
+
+function calcRation() {
+  const type   = document.getElementById("c-type").value;
+  const weight = parseFloat(document.getElementById("c-weight").value) || 0;
+  const prod   = parseFloat(document.getElementById("c-prod").value) || 0;
+  const herd   = parseInt(document.getElementById("c-herd").value) || 1;
+  const label  = document.getElementById("c-prod-label");
+  const result = document.getElementById("calc-result");
+  label.textContent = type === "beef" ? "Целевой привес (кг/сутки)" : type === "calf" ? "Возраст (дней)" : "Суточный надой (кг/сутки)";
+  if (!weight) { result.innerHTML = '<h3>Результат расчёта</h3><p class="result-empty">Введите массу животного.</p>'; return; }
+  let rows = [];
+  if (type === "dairy") {
+    const c = Math.round(0.3*weight/100 + prod*0.3), s = Math.round(weight*0.06), h = Math.round(weight*0.015);
+    rows = [["Комбикорм КК-60", `${c} кг/сутки`],["Силос кукурузный", `${s} кг/сутки`],["Сено злаковое", `${h} кг/сутки`],[`На стадо (${herd} гол.)`, `${Math.round((c+s+h)*herd/1000)} т/мес.`]];
+  } else if (type === "beef") {
+    const c = Math.round(weight*0.012+prod*2.5), s = Math.round(weight*0.055), h = Math.round(weight*0.01);
+    rows = [["Комбикорм КК-55М", `${c} кг/сутки`],["Силос злаковый", `${s} кг/сутки`],["Сено", `${h} кг/сутки`],[`На стадо (${herd} гол.)`, `${Math.round((c+s+h)*herd/1000)} т/мес.`]];
+  } else {
+    const c = Math.round((prod/10)*0.5+0.3);
+    rows = [["Стартер КК-20", `${c} кг/сутки`],["Молоко/ЗЦМ", "4–6 л/сутки"],["Сено хорошее", "0,1–0,3 кг/сутки"],[`На стадо (${herd} гол.)`, `${Math.round(c*herd/1000*30)} т/мес.`]];
+  }
+  result.innerHTML = `<h3>Результат расчёта</h3>${rows.map(([l,v])=>`<div class="result-row"><span>${l}</span><span class="result-val">${v}</span></div>`).join("")}<p style="font-size:12px;color:#C4BDB3;margin-top:16px;">* Примерный расчёт. Точный рацион составит агроном Дәмді жем.</p>`;
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.dataset.filter;
+    document.querySelectorAll(".catalog-item").forEach(item => {
+      item.style.display = (f === "all" || item.dataset.cat === f) ? "" : "none";
+    });
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+}, { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+window.addEventListener("scroll", () => {
+  document.getElementById("scrollTopBtn").classList.toggle("visible", window.scrollY > 400);
+});
+
+document.getElementById("burger").addEventListener("click", () => {
+  const nav = document.querySelector("nav");
+  if (nav.style.display === "flex") {
+    nav.style.display = "";
+  } else {
+    nav.style.cssText = "display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:rgba(247,245,240,.98);padding:28px 40px;gap:20px;z-index:99;border-bottom:1px solid #E8E4DD;";
+  }
+});
+</script>
+</body>
+</html>
